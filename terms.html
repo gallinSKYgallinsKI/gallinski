@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutzungsbedingungen | gallinsKI</title>
+<style>
+  :root{
+    --bg:#090d16; --card:#121c2d; --line:rgba(34,197,94,.18);
+    --green:#22c55e; --green-bright:#4ade80; --text:#f1f5f9; --muted:#9ca3af;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif; color:var(--text); line-height:1.7;
+    background:
+      linear-gradient(rgba(34,197,94,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,197,94,.035) 1px, transparent 1px),
+      radial-gradient(circle at top,#152336 0%,#090d16 60%);
+    background-size:40px 40px,40px 40px,cover;
+    min-height:100vh;
+  }
+  .wrap{width:min(860px,92%);margin:auto;padding:56px 0 80px;}
+  .pill{
+    display:inline-block;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(34,197,94,.08);
+    color:var(--green-bright);font-size:.75rem;font-family:Consolas,monospace;
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;
+  }
+  h1{font-size:2.1rem;margin-bottom:8px;}
+  h1 .accent{color:var(--green-bright);}
+  .sub{color:var(--muted);margin-bottom:36px;}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+    border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:20px;
+  }
+  h2{font-size:1.15rem;color:var(--green-bright);margin-bottom:10px;
+     font-family:Consolas,monospace;letter-spacing:.04em;}
+  p{color:var(--text);margin-bottom:10px;}
+  p.muted,li{color:var(--muted);}
+  ul{margin:6px 0 10px 22px;}
+  li{margin-bottom:5px;}
+  a{color:var(--green-bright);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .note{border-left:3px solid var(--green);padding-left:14px;color:var(--muted);font-size:.95rem;}
+  footer{margin-top:34px;color:#6b7280;font-size:.85rem;font-family:Consolas,monospace;text-align:center;}
+  .back{display:inline-block;margin-bottom:26px;color:var(--green-bright);font-family:Consolas,monospace;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="./index.html">&larr; Zur Startseite</a>
+  <div class="pill">SYS // TERMS</div>
+
+  <h1>Nutzungs<span class="accent">bedingungen</span></h1>
+  <p class="sub">Minimalfassung für die private Anwendung <strong>gallinSKY</strong> &middot; Stand: 21.12.2026</p>
+
+  <div class="card">
+    <h2>[01] Anbieter &amp; Geltungsbereich</h2>
+    <p>
+      Betreiberin bzw. Betreiber dieser Seiten und der zugehörigen OAuth-Anwendung
+      <strong>gallinSKY</strong> ist:
+    </p>
+    <p>
+      Carsten Gallinsky (gallinsKI&nbsp;/&nbsp;gallinSKY)<br>
+      E-Mail: <a href="mailto:carsten.gallinsky@gmail.com">carsten.gallinsky@gmail.com</a>
+    </p>
+    <p class="muted">
+      Diese Anwendung ist ein <strong>persönliches Projekt</strong> und kein kommerzielles
+      Angebot. Die Nutzung erfolgt ausschließlich im eigenen Interesse des Betreibers.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[02] Zweck der Anwendung</h2>
+    <p>
+      Die OAuth-Anwendung <strong>gallinSKY</strong> dient dazu, <strong>selbst erstellte
+      Video-Dateien</strong> automatisch in den <strong>eigenen YouTube-Kanal</strong>
+      hochzuladen (YouTube Data API). Die Anwendung richtet sich nicht an externe Nutzer;
+      eine Bereitstellung als Dienst für Dritte findet nicht statt.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[03] Nutzung &amp; Verantwortung</h2>
+    <ul>
+      <li>Der Betreiber nutzt die Anwendung nur für Inhalte, an denen er die Rechte hält.</li>
+      <li>Es erfolgt keine Haftung für Inhalte externer Anbieter (insbesondere Google/YouTube), auf die die Anwendung aufsetzt.</li>
+      <li>Die Anwendung wird <strong>ohne Gewähr</strong> („as is") bereitgestellt; eine Verfügbarkeit ist nicht zugesichert.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>[04] Inhalte &amp; Urheberrecht</h2>
+    <p>
+      Sämtliche Inhalte dieser Seiten (Texte, Design, Logo) stehen unter dem Betreiber.
+      Hochgeladene Videos verbleiben im eigenen YouTube-Kanal des Betreibers. Eine
+      Vervielfältigung oder Weiterverwendung bedarf der Zustimmung des Betreibers.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[05] Änderungen &amp; Schlussbestimmungen</h2>
+    <p>
+      Der Betreiber kann diese Nutzungsbedingungen jederzeit ändern; es gilt die jeweils
+      veröffentlichte Fassung. Es gilt deutsches Recht, soweit zwingend vorgeschrieben.
+    </p>
+    <p class="note">
+      Dies ist eine <strong>Minimalfassung</strong> für den privaten OAuth-Betrieb. Eine
+      ausführliche Fassung inklusive Impressüm wird mit dem Website-Relaunch
+      (<strong>gallinsKI.de</strong>) ergänzt. Details zur Datenverarbeitung findest du in der
+      <a href="./privacy.html">Datenschutzerklärung</a>.
+    </p>
+  </div>
+
+  <footer>gallinsKI // AI SYSTEM NODE // TERMS MODULE ONLINE</footer>
+
+</div>
+</body>
+</html>
