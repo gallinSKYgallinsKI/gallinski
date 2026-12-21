@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gallinsKI | KI-Projekte, virtuelle Charaktere & lokale Workflows</title>
+
+<style>
+:root{
+    --bg:#090d16;
+    --bg2:#111827;
+    --card:#121c2d;
+    --line:rgba(34,197,94,.18);
+    --green:#22c55e;
+    --green-dark:#15803d;
+    --green-bright:#4ade80;
+    --text:#f1f5f9;
+    --muted:#9ca3af;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+        linear-gradient(rgba(34,197,94,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,197,94,.035) 1px, transparent 1px),
+        radial-gradient(circle at top,#152336 0%,#090d16 60%);
+    background-size:40px 40px,40px 40px,cover;
+}
+
+/* GLOBAL SCAN OVERLAY */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        linear-gradient(
+            transparent 0%,
+            rgba(34,197,94,.02) 50%,
+            transparent 100%
+        );
+    animation:scan 10s linear infinite;
+    z-index:999;
+}
+
+@keyframes scan{
+    from{
+        transform:translateY(-100%);
+    }
+    to{
+        transform:translateY(100%);
+    }
+}
+
+.container{
+    width:min(1350px,92%);
+    margin:auto;
+}
+
+/* TOP BAR */
+
+header{
+    padding:32px 0;
+}
+
+.top-status{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.status-pill{
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid rgba(34,197,94,.18);
+    background:rgba(34,197,94,.08);
+    color:var(--green-bright);
+    font-size:.78rem;
+    font-family:Consolas,monospace;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:40px 0 90px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:-20%;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(34,197,94,.16) 0%,
+            rgba(34,197,94,.08) 20%,
+            rgba(34,197,94,.03) 40%,
+            transparent 70%
+        );
+    pointer-events:none;
+}
+
+.hero > *{
+    position:relative;
+    z-index:1;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at center,
+        rgba(34,197,94,.04),
+        transparent 60%);
+}
+
+.logo-frame{
+    position:relative;
+    display:inline-block;
+    padding:12px;
+    background:rgba(9,13,22,.78);
+    border:1px solid rgba(34,197,94,.22);
+    border-radius:18px;
+    backdrop-filter:blur(4px);
+
+    box-shadow:
+        0 0 25px rgba(34,197,94,.12),
+        inset 0 0 0 1px rgba(255,255,255,.03);
+}
+
+.logo-frame::before,
+.logo-frame::after{
+    content:"";
+    position:absolute;
+    width:24px;
+    height:24px;
+}
+
+.logo-frame::before{
+    top:-1px;
+    left:-1px;
+    border-top:2px solid #22c55e;
+    border-left:2px solid #22c55e;
+}
+
+.logo-frame::after{
+    bottom:-1px;
+    right:-1px;
+    border-right:2px solid #22c55e;
+    border-bottom:2px solid #22c55e;
+}
+
+.hero img{
+    display:block;
+    width:90%;
+    max-width:520px;
+    height:auto;
+    clip-path: inset(6% round 14px);
+
+    filter:
+        drop-shadow(0 0 18px rgba(34,197,94,.18));
+}
+
+.hero p{
+    max-width:850px;
+    margin:30px auto 20px;
+    font-size:1.1rem;
+    line-height:1.7;
+    color:var(--muted);
+}
+
+.system-line{
+    display:inline-flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+    margin-top:18px;
+}
+
+.system-line span{
+    padding:10px 14px;
+    border:1px solid rgba(34,197,94,.16);
+    background:rgba(34,197,94,.06);
+    color:var(--green-bright);
+    font-family:Consolas,monospace;
+}
+
+/* SECTIONS */
+
+.section{
+    padding:70px 0;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:30px;
+    font-size:2rem;
+}
+
+.section-title::before{
+    content:"";
+    width:40px;
+    height:2px;
+    background:var(--green);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+}
+
+/* CARDS */
+
+.card{
+    position:relative;
+    overflow:hidden;
+
+    padding:24px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.03),
+            rgba(255,255,255,.01)
+        );
+
+    border:1px solid rgba(34,197,94,.15);
+
+    clip-path:polygon(
+        0 0,
+        calc(100% - 18px) 0,
+        100% 18px,
+        100% 100%,
+        18px 100%,
+        0 calc(100% - 18px)
+    );
+
+    transition:.25s ease;
+}
+
+/* HUD POINT */
+
+.card::after{
+    content:"+";
+    position:absolute;
+    top:10px;
+    right:12px;
+    color:rgba(34,197,94,.45);
+    font-family:Consolas,monospace;
+    font-size:.9rem;
+}
+
+/* HUD SCAN */
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(34,197,94,.08),
+            transparent
+        );
+
+    transform:translateX(-130%);
+    transition:.4s ease;
+}
+
+.card:hover::before{
+    transform:translateX(130%);
+}
+
+/* TECH CORNERS */
+
+.card .corner{
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-color:rgba(34,197,94,.4);
+}
+
+.card .tl{
+    top:10px;
+    left:10px;
+    border-top:1px solid;
+    border-left:1px solid;
+}
+
+.card .br{
+    right:10px;
+    bottom:10px;
+    border-right:1px solid;
+    border-bottom:1px solid;
+}
+
+.card:hover{
+    transform:
+        translateY(-8px)
+        scale(1.01);
+
+    border-color:#22c55e;
+
+    box-shadow:
+        0 0 35px rgba(34,197,94,.25),
+        0 0 10px rgba(34,197,94,.18);
+}
+
+.card-tag{
+    color:var(--green-bright);
+    font-family:Consolas,monospace;
+    font-weight:700;
+    margin-bottom:12px;
+    letter-spacing:.1em;
+}
+
+.status-small{
+    display:inline-block;
+    margin-bottom:12px;
+    padding:4px 10px;
+    border:1px solid rgba(34,197,94,.25);
+    background:rgba(34,197,94,.08);
+    color:#4ade80;
+    font-size:.7rem;
+    letter-spacing:.1em;
+    font-family:Consolas,monospace;
+}
+
+.card h3{
+    margin-bottom:12px;
+    font-size:1.25rem;
+}
+
+.card p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.card a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:18px;
+    color:var(--green-bright);
+    text-decoration:none;
+    font-weight:700;
+}
+
+.card a span{
+    transition:.25s ease;
+}
+
+.card:hover a span{
+    transform:translateX(10px);
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:50px;
+    border-top:1px solid rgba(34,197,94,.15);
+    padding:40px 0;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links a{
+    color:var(--muted);
+    text-decoration:none;
+    transition:.25s;
+}
+
+.footer-links a:hover{
+    color:#4ade80;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:20px;
+    color:#6b7280;
+    font-size:.9rem;
+    font-family:Consolas,monospace;
+}
+
+@media(max-width:768px){
+
+    .hero{
+        padding-top:20px;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    .section-title{
+        font-size:1.65rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+
+    <div class="top-status">
+        <div class="status-pill">SYS // ONLINE</div>
+        <div class="status-pill">NODE-01 ACTIVE</div>
+        <div class="status-pill">LOCAL AI READY</div>
+    </div>
+
+</header>
+
+<section class="hero container">
+
+    <div class="logo-frame">
+
+        <!-- LOGO-DATEI -->
+        <img src="gallinsKI.jpg" alt="gallinsKI Logo">
+
+    </div>
+
+    <p>
+        KI-Projekte, virtuelle Charaktere & lokale Workflows.
+        Futuristische Automatisierung, lokale Sprachmodelle,
+        moderne Content-Pipelines und praxisnahe KI-Systeme.
+    </p>
+
+    <div class="system-line">
+        <span>STATUS: ONLINE</span>
+        <span>ENGINE: LOCAL LLM</span>
+        <span>MODE: PRODUCTIVE</span>
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <h2 class="section-title">KANÄLE & PLATTFORMEN</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+
+            <div class="card-tag">[YT]</div>
+
+            <h3>YouTube</h3>
+
+            <p>
+                KI-Kanal mit Projekten, Tests,
+                Workflows und technischen Einblicken.
+            </p>
+
+            <!-- HIER YOUTUBE-LINK EINTRAGEN -->
+            <a href="#" onclick="return false;">
+                Kanal öffnen <span>→</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+
+            <div class="card-tag">[IG]</div>
+
+            <h3>Instagram</h3>
+
+            <p>
+                Updates, Projekte, KI-Content,
+                virtuelle Charaktere und Einblicke.
+            </p>
+
+            <!-- HIER INSTAGRAM-LINK EINTRAGEN -->
+            <a href="#" onclick="return false;">
+                Profil öffnen <span>→</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+
+            <div class="card-tag">[GH]</div>
+
+            <h3>GitHub</h3>
+
+            <p>
+                Code, lokale KI-Systeme,
+                Automatisierungen und Open-Workflows.
+            </p>
+
+            <!-- HIER GITHUB-LINK EINTRAGEN -->
+            <a href="#" onclick="return false;">
+                Repository öffnen <span>→</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+
+            <div class="card-tag">[AI]</div>
+
+            <h3>Projekt-Demos & Modelle</h3>
+
+            <p>
+                Demos, Experimente, Assistenten
+                und zukünftige Modellprojekte.
+            </p>
+
+            <!-- HIER DEMO-LINK EINTRAGEN -->
+            <a href="#" onclick="return false;">
+                Module anzeigen <span>→</span>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section container">
+
+    <h2 class="section-title">FOKUS-MODULE</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+
+            <div class="card-tag">MODULE-01</div>
+            <div class="status-small">ONLINE</div>
+
+            <h3>Local LLM</h3>
+
+            <p>
+                Lokale Sprachmodelle,
+                Agentensysteme, Orchestrierung,
+                Modelltests und Hardware-Workflows.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+
+            <div class="card-tag">MODULE-02</div>
+            <div class="status-small">ACTIVE</div>
+
+            <h3>AI Video</h3>
+
+            <p>
+                Virtuelle Charaktere,
+                KI-Presenter, Video-Pipelines
+                und automatisierte Content-Erstellung.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+
+            <div class="card-tag">MODULE-03</div>
+            <div class="status-small">READY</div>
+
+            <h3>Automation</h3>
+
+            <p>
+                Modulare Workflows,
+                APIs, Datenflüsse und
+                intelligente Prozessautomatisierung.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-links">
+
+            <!-- HIER GALLINSKY-LINK EINTRAGEN -->
+            <a href="#" onclick="return false;">
+                gallinSKY (Musik-Projekt)
+            </a>
+
+            <!-- HIER IMPRESSUM-LINK EINTRAGEN -->
+            <a href="#" onclick="return false;">
+                Impressum
+            </a>
+
+            <!-- HIER DATENSCHUTZ-LINK EINTRAGEN -->
+            <a href="#" onclick="return false;">
+                Datenschutz
+            </a>
+
+        </div>
+
+        <div class="copyright">
+            gallinsKI // AI SYSTEM NODE // ONLINE
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

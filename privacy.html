@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datenschutzerklärung | gallinsKI</title>
+<style>
+  :root{
+    --bg:#090d16; --card:#121c2d; --line:rgba(34,197,94,.18);
+    --green:#22c55e; --green-bright:#4ade80; --text:#f1f5f9; --muted:#9ca3af;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif; color:var(--text); line-height:1.7;
+    background:
+      linear-gradient(rgba(34,197,94,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,197,94,.035) 1px, transparent 1px),
+      radial-gradient(circle at top,#152336 0%,#090d16 60%);
+    background-size:40px 40px,40px 40px,cover;
+    min-height:100vh;
+  }
+  .wrap{width:min(860px,92%);margin:auto;padding:56px 0 80px;}
+  .pill{
+    display:inline-block;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(34,197,94,.08);
+    color:var(--green-bright);font-size:.75rem;font-family:Consolas,monospace;
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;
+  }
+  h1{font-size:2.1rem;margin-bottom:8px;}
+  h1 .accent{color:var(--green-bright);}
+  .sub{color:var(--muted);margin-bottom:36px;}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+    border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:20px;
+  }
+  h2{font-size:1.15rem;color:var(--green-bright);margin-bottom:10px;
+     font-family:Consolas,monospace;letter-spacing:.04em;}
+  p{color:var(--text);margin-bottom:10px;}
+  p.muted,li{color:var(--muted);}
+  ul{margin:6px 0 10px 22px;}
+  li{margin-bottom:5px;}
+  a{color:var(--green-bright);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .note{border-left:3px solid var(--green);padding-left:14px;color:var(--muted);font-size:.95rem;}
+  footer{margin-top:34px;color:#6b7280;font-size:.85rem;font-family:Consolas,monospace;text-align:center;}
+  .back{display:inline-block;margin-bottom:26px;color:var(--green-bright);font-family:Consolas,monospace;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="./index.html">&larr; Zur Startseite</a>
+  <div class="pill">SYS // PRIVACY</div>
+
+  <h1>Datenschutz<span class="accent">erklärung</span></h1>
+  <p class="sub">Minimalfassung für die private OAuth-Anwendung <strong>gallinSKY</strong> &middot; Stand: 21.12.2026</p>
+
+  <div class="card">
+    <h2>[01] Verantwortlich</h2>
+    <p>Verantwortlich für die Datenverarbeitung dieser Anwendung ist:</p>
+    <p>
+      Carsten Gallinsky (gallinsKI&nbsp;/&nbsp;gallinSKY)<br>
+      E-Mail: <a href="mailto:carsten.gallinsky@gmail.com">carsten.gallinsky@gmail.com</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[02] Zweck der Anwendung</h2>
+    <p>
+      Die OAuth-Anwendung <strong>gallinSKY</strong> wird ausschließlich <strong>persönlich vom
+      Betreiber</strong> genutzt, um selbst erstellte Video-Dateien automatisch in den
+      <strong>eigenen YouTube-Kanal</strong> hochzuladen (YouTube Data API). Die Anwendung
+      richtet sich nicht an externe Nutzer und wird nicht als kommerzielles Angebot
+      bereitgestellt.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[03] Welche Daten verarbeitet werden</h2>
+    <ul>
+      <li>Ein <strong>OAuth-Zugriffstoken</strong> für den YouTube-Konto des Betreibers ( zur Autorisierung des Uploads).</li>
+      <li>Die <strong>Video-Dateien</strong>, die der Betreiber selbst zum Hochladen auswählt.</li>
+    </ul>
+    <p class="muted">
+      Es werden <strong>keine personenbezogenen Daten Dritter</strong> erhoben. Es findet
+      <strong>kein Tracking</strong>, keine <strong>Analyse-Tools</strong> und keine
+      <strong>Werbung</strong> statt. Diese Seite speichert keine Cookies.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[04] Speicherung &amp; Weitergabe</h2>
+    <p>
+      Die Token und Einstellungen werden <strong>lokale auf dem Gerät des Betreibers</strong>
+      gespeichert. Eine Übertragung an Dritte erfolgt nur, soweit sie für den YouTube-Upload
+      technisch notwendig ist – d.&nbsp;h. an <strong>Google/YouTube</strong> als Anbieter der
+      Upload-Schnittstelle. Eine Weitergabe zu anderen Zwecken findet nicht statt.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[05] Betroffenenrechte (DSGVO)</h2>
+    <p>
+      Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+      Datenübertragbarkeit sowie Widerspruch. For Anliegen genügt eine E-Mail an
+      <a href="mailto:carsten.gallinsky@gmail.com">carsten.gallinsky@gmail.com</a>.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>[06] Hinweis</h2>
+    <p class="note">
+      Dies ist eine <strong>Minimalfassung</strong> für den privaten OAuth-Betrieb. Eine
+      ausführliche, DSGVO-konforme Datenschutzerklärung inklusive Impressüm wird mit dem
+      öffentlichen Website-Relaunch (<strong>gallinsKI.de</strong>) ergänzt.
+    </p>
+  </div>
+
+  <footer>gallinsKI // AI SYSTEM NODE // PRIVACY MODULE ONLINE</footer>
+
+</div>
+</body>
+</html>
